@@ -10,32 +10,32 @@ pipeline {
       parallel {
         stage('webui') {
           steps {
-            bat 'docker build -t webui:${env.commit_hash} ./webui'
+            sh 'docker build -t webui:${env.commit_hash} ./webui'
           }
         }
         stage('gateway') {
           steps {
-            bat 'docker build -t gateway:${env.commit_hash} ./gateway'
+            sh 'docker build -t gateway:${env.commit_hash} ./gateway'
           }
         }
         stage('account-service') {
           steps {
-            bat 'docker build -t account-service:${env.commit_hash} ./services/account-service'
+            sh 'docker build -t account-service:${env.commit_hash} ./services/account-service'
           }
         }
         stage('cash-service') {
           steps {
-            bat 'docker build -t cash-service:${env.commit_hash} ./services/cash-service'
+            sh 'docker build -t cash-service:${env.commit_hash} ./services/cash-service'
           }
         }
         stage('transfer-service') {
           steps {
-            bat 'docker build -t transfer-service:${env.commit_hash} ./services/transfer-service'
+            sh 'docker build -t transfer-service:${env.commit_hash} ./services/transfer-service'
           }
         }
         stage('notification-service') {
           steps {
-            bat 'docker build -t notification-service:${env.commit_hash} ./services/notification-service'
+            sh 'docker build -t notification-service:${env.commit_hash} ./services/notification-service'
           }
         }
       }
