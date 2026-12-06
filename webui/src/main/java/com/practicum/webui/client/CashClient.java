@@ -4,7 +4,6 @@ import com.practicum.webui.dto.cash.CashInfo;
 import com.practicum.webui.dto.cash.CashRequest;
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 
@@ -14,7 +13,7 @@ public class CashClient {
     public static final String CASH_URI = "/cash/";
     private final WebClient client;
 
-    @CircuitBreaker(name = "accountClient", fallbackMethod = "accountFallback")
+    @CircuitBreaker(name = "cashClient", fallbackMethod = "editCashFallback")
     public CashInfo editCash (CashRequest cashRequest) {
         return client.post()
                 .uri(CASH_URI)
@@ -24,7 +23,7 @@ public class CashClient {
                 .block();
     }
 
-    public ResponseEntity<String> accountFallback(Throwable throwable) {
-        return ResponseEntity.internalServerError().body(throwable.getMessage());
+    public CashInfo editCashFallback(CashRequest cashRequest, Throwable throwable) {
+        return null;
     }
 }

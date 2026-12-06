@@ -14,7 +14,7 @@ public class AccountClient {
     public static final String ACCOUNT_MONEY_URI = "/money/";
     private final WebClient client;
 
-    @CircuitBreaker(name = "accountClient", fallbackMethod = "accountFallback")
+    @CircuitBreaker(name = "accountClient", fallbackMethod = "cashEditFallback")
     public CashInfo cashEdit(CashRequest request) {
         return client.post()
                 .uri(ACCOUNT_MONEY_URI)
@@ -24,7 +24,7 @@ public class AccountClient {
                 .block();
     }
 
-    public ResponseEntity<String> accountFallback(Throwable throwable) {
-        return ResponseEntity.internalServerError().body(throwable.getMessage());
+    public CashInfo cashEditFallback(CashRequest request, Throwable throwable) {
+        return null;
     }
 }

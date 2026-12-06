@@ -11,6 +11,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.naming.ServiceUnavailableException;
 import java.time.LocalDateTime;
 
 @Service
@@ -21,11 +22,14 @@ public class TransferService {
     private final OutboxRepository outboxRepository;
     private final AccountClient accountClient;
 
-    @Transactional
-    public CashInfo transfer(TransferRequest request) {
+    @Transactional(rollbackFor = ServiceUnavailableException.class)
+    public CashInfo transfer(TransferRequest request) throws ServiceUnavailableException {
         repository.save(mapper.toEntity(request));
 
         var response = accountClient.transfer(request);
+        if(response == null) {
+            throw new ServiceUnavailableException("Сервис временно недоступен");
+        }
 
         outboxRepository.save(OutboxEvent.builder()
                 .accountId(request.fromAccountId())

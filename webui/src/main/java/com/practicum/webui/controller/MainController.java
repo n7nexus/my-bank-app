@@ -138,14 +138,15 @@ public class MainController {
 
         if(errors.isEmpty()) {
             var accountInfo = accountClient.createOrUpdateAccount(new AccountUpdateInfo(name, birthdate));
-//            accountSessionStorageService.storeUserData(accountInfo);
-            redirectAttributes.addFlashAttribute(INFO_ATTRIBUTE, "Данные успешно обновлены");
+            if (accountInfo == null) {
+                errors.add("Что-то пошло не так, сервис временно недоступен!");
+            } else {
+                redirectAttributes.addFlashAttribute(INFO_ATTRIBUTE, "Данные успешно обновлены");
+            }
         }
-//        accountSessionStorageService.fillModel(model, errors, null);
         redirectAttributes.addFlashAttribute(ERRORS_ATTRIBUTE, errors);
 
 
-//        return "main";
         return REDIRECT_ACCOUNT;
     }
 
@@ -162,7 +163,6 @@ public class MainController {
      */
     @PostMapping("/cash")
     public String editCash(
-//            Model model,
             @RequestParam("value") BigDecimal value,
             @RequestParam("action") CashAction action,
             @AuthenticationPrincipal OidcUser oidcUser,
@@ -170,7 +170,10 @@ public class MainController {
 
         List<String> errors = new ArrayList<>();
         try {
-            cashClient.editCash(new CashRequest(oidcUser.getPreferredUsername(), value, action));
+            var response = cashClient.editCash(new CashRequest(oidcUser.getPreferredUsername(), value, action));
+            if (response == null) {
+                errors.add("Что-то пошло не так, сервис временно недоступен!");
+            }
         } catch (WebClientResponseException e) {
             errors.add(formatWebClientExceptionMessage(e));
         }
@@ -194,7 +197,6 @@ public class MainController {
      */
     @PostMapping("/transfer")
     public String transfer(
-//            Model model,
             @RequestParam("value") BigDecimal value,
             @RequestParam("login") String login,
             @AuthenticationPrincipal OidcUser oidcUser,
@@ -203,7 +205,10 @@ public class MainController {
 
         List<String> errors = new ArrayList<>();
         try {
-            transferClient.transfer(new TransferRequest(oidcUser.getPreferredUsername(), login, value));
+            var response = transferClient.transfer(new TransferRequest(oidcUser.getPreferredUsername(), login, value));
+            if (response == null) {
+                errors.add("Что-то пошло не так, сервис временно недоступен!");
+            }
         } catch (WebClientResponseException e) {
             errors.add(formatWebClientExceptionMessage(e));
         }

@@ -16,16 +16,11 @@ public class NotificationClient {
     @Qualifier("notificationWebClient")
     private final WebClient client;
 
-    @CircuitBreaker(name = "notificationClient", fallbackMethod = "notificationFallback")
     public void send(Notification request) {
         client.post()
             .bodyValue(request)
             .retrieve()
             .toBodilessEntity()
             .block();
-    }
-
-    public ResponseEntity<String> notificationFallback(Throwable throwable) {
-        return ResponseEntity.internalServerError().body(throwable.getMessage());
     }
 }

@@ -6,7 +6,6 @@ import com.practicum.webui.dto.account.AccountUpdateInfo;
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import lombok.RequiredArgsConstructor;
 import org.springframework.core.ParameterizedTypeReference;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 
@@ -18,7 +17,7 @@ public class AccountClient {
     public static final String ACCOUNT_URI = "/account/";
     private final WebClient client;
 
-    @CircuitBreaker(name = "accountClient", fallbackMethod = "accountFallback")
+    @CircuitBreaker(name = "accountClient", fallbackMethod = "accountInfoFallback")
     public AccountInfo getAccountInfo(String accountId) {
         return client.get()
         .uri(ACCOUNT_URI + accountId)
@@ -27,7 +26,12 @@ public class AccountClient {
         .block();
     }
 
-    @CircuitBreaker(name = "accountClient", fallbackMethod = "accountFallback")
+    public AccountInfo accountInfoFallback(String accountId, Throwable t) {
+        // вернуть безопасное значение типа AccountInfo
+        return null; // или null, или объект-заглушку
+    }
+
+    @CircuitBreaker(name = "accountClient", fallbackMethod = "accountListFallback")
     public List<AccountShortInfo> getAccountList() {
         return client.get()
                 .uri(ACCOUNT_URI)
@@ -36,7 +40,11 @@ public class AccountClient {
                 .block();
     }
 
-    @CircuitBreaker(name = "accountClient", fallbackMethod = "accountFallback")
+    public List<AccountShortInfo> accountListFallback(Throwable t) {
+        return List.of(); // пустой список как безопасное значение
+    }
+
+    @CircuitBreaker(name = "accountClient", fallbackMethod = "createOrUpdateFallback")
     public AccountInfo createOrUpdateAccount(AccountUpdateInfo accountInfo) {
         return client.post()
                 .uri(ACCOUNT_URI)
@@ -46,7 +54,7 @@ public class AccountClient {
                 .block();
     }
 
-    public ResponseEntity<String> accountFallback(Throwable throwable) {
-        return ResponseEntity.internalServerError().body(throwable.getMessage());
+    public AccountInfo createOrUpdateFallback(AccountUpdateInfo accountInfo, Throwable t) {
+        return null;
     }
 }
