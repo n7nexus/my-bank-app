@@ -2,7 +2,7 @@ pipeline {
   agent any
 
   environment {
-    commit_hash = sh(script: 'git rev-parse --short HEAD', returnStdout: true).trim()
+    commit_hash = bat(script: 'git rev-parse --short HEAD', returnStdout: true).trim()
   }
 
   stages {
