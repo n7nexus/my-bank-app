@@ -28,14 +28,14 @@ services:
       - KEYCLOAK_ADMIN=${KEYCLOAK_ADMIN:-admin}
       - KEYCLOAK_ADMIN_PASSWORD=${KEYCLOAK_ADMIN_PASSWORD:-admin}
       # Browser-facing hostname for local development.
-      - KC_HOSTNAME=http://keycloak:8080
+      - KC_HOSTNAME=http://keycloak:8085
       # Allow backend backchannel endpoints (token/jwks) to use internal request host.
       - KC_HOSTNAME_STRICT_BACKCHANNEL=false
       - KC_HOSTNAME_STRICT=false
       - KC_HOSTNAME_BACKCHANNEL_DYNAMIC=true
       - JAVA_OPTS_APPEND=-Dquarkus.http.http2=false
     ports:
-      - "8080:8080"
+      - "8085:8080"
     volumes:
       - ./keycloak/realms/:/opt/keycloak/data/import/
     networks:

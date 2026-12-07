@@ -18,7 +18,7 @@ spring:
             provider: keycloak
         provider:
           keycloak:
-            issuer-uri: ${JWT_ISSUER_URI:http://localhost:8080/realms/bank-realm}
+            issuer-uri: ${JWT_ISSUER_URI:http://keycloak:8085/realms/bank-realm}
 
 resilience4j:
   circuitbreaker:

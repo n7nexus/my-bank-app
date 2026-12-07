@@ -1,11 +1,7 @@
 server:
-  port: ${PORT:8100}
+  port: ${PORT:80}
   address: 0.0.0.0
   
-consul:
-  address: ${CONSUL_ADDRESS:host.docker.internal}
-  port: ${CONSUL_PORT:8500}
-
 spring:
   application:
     name: account-service
@@ -24,28 +20,6 @@ spring:
         provider:
           keycloak:
             issuer-uri: ${JWT_ISSUER_URI:http://localhost:8080/realms/bank-realm}
-  config:
-    import: "optional:consul:"
-  cloud:
-    consul:
-      host: ${consul.address}
-      port: ${consul.port}
-      discovery:
-#        ip-address: ${consul.address} //для локальной разработки
-        prefer-ip-address: true
-        enabled: true
-        health-check-interval: 15s
-        health-check-timeout: 3s
-      config:
-        format: YAML
-        enabled: true            # Включаем Consul Config для внешней конфигурации
-        prefix: config           # Префикс в KV-хранилище Consul (по умолчанию "config")
-        watch:
-          enabled: true
-          wait-time: 30
-        data-key: data
-        defaultContext: application
-
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/bank}
     username: ${DB_USERNAME:bank}

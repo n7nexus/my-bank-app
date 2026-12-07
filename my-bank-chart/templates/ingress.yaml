@@ -1,0 +1,35 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: bank-api-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "false"
+    # Важно: для локальной разработки без TLS
+    nginx.ingress.kubernetes.io/proxy-body-size: "0"
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: localhost # Или используйте localtest.me для доступа без правки hosts
+      http:
+        paths:
+          - path: /account
+            pathType: Prefix
+            backend:
+              service:
+                name: account-service
+                port:
+                  number: 80 # Порт вашего сервиса
+          - path: /cash
+            pathType: Prefix
+            backend:
+              service:
+                name: cash-service
+                port:
+                  number: 80
+          - path: /transfer
+            pathType: Prefix
+            backend:
+              service:
+                name: transfer-service
+                port:
+                  number: 80

@@ -7,52 +7,55 @@ pipeline {
 
   stages {
     stage('build') {
-      parallel {
-        stage('webui') {
-          steps {
-            sh 'docker build -t webui:${env.commit_hash} ./webui'
-          }
-        }
-        stage('gateway') {
-          steps {
-            sh 'docker build -t gateway:${env.commit_hash} ./gateway'
-          }
-        }
-        stage('account-service') {
-          steps {
-            sh 'docker build -t account-service:${env.commit_hash} ./services/account-service'
-          }
-        }
-        stage('cash-service') {
-          steps {
-            sh 'docker build -t cash-service:${env.commit_hash} ./services/cash-service'
-          }
-        }
-        stage('transfer-service') {
-          steps {
-            sh 'docker build -t transfer-service:${env.commit_hash} ./services/transfer-service'
-          }
-        }
-        stage('notification-service') {
-          steps {
-            sh 'docker build -t notification-service:${env.commit_hash} ./services/notification-service'
-          }
+       steps {
+          bat "gradlew.bat build -x test -x contractTest"
+       }
+    }
+  }
+
+  stage('tag') {
+    parallel {
+      stage('webui-image') {
+        steps {
+          tagImage('webui', './webui')
         }
       }
-
+      stage('gateway-image') {
+        steps {
+          tagImage('gateway', './gateway')
+        }
+      }
+      stage('account-service-image') {
+        steps {
+          tagImage('account-service', './services/account-service')
+        }
+      }
+      stage('cash-service-image') {
+        steps {
+          tagImage('cash-service', './services/cash-service')
+        }
+      }
+      stage('transfer-service-image') {
+        steps {
+          tagImage('transfer', './services/transfer-service')
+        }
+      }
+      stage('notification-service-image') {
+        steps {
+          tagImage('notification', './services/notification-service')
+        }
+      }
     }
-
-//     stage('tag') {
-//       steps {
-//         sh "docker build -t spring-cicd-demo:${env.commit_hash} ."
-//         sh "docker tag spring-cicd-demo:${env.commit_hash} local/spring-cicd-demo:${env.commit_hash}"
-//       }
-//     }
-
-//     stage('deploy') {
-//       steps {
-//         sh "helm upgrade spring-cicd-demo ./helm --install --set image=local/spring-cicd-demo:${env.commit_hash}"
-//       }
-//     }
   }
+
+  stage('deploy') {
+    steps {
+      bat "helm upgrade my_bank_app ./my-bank-chart --install --set image=local/spring-cicd-demo:${env.commit_hash}"
+    }
+  }
+}
+
+def tagImage(String serviceName, String buildContextPath) {
+  bat "docker build -t ${serviceName}:${env.commit_hash}  ${buildContextPath}"
+  bat "docker tag ${serviceName}:${env.commit_hash} local/${serviceName}:${env.commit_hash}"
 }
