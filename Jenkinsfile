@@ -47,11 +47,11 @@ pipeline {
       }
     }
 
-    stage('deploy') {
-      steps {
-        bat "helm upgrade my_bank_app ./my-bank-chart --install --set image=local/spring-cicd-demo:${env.commit_hash}"
-      }
-    }
+//     stage('deploy') {
+//       steps {
+//         bat "helm upgrade my_bank_app ./my-bank-chart --install --set image=local/spring-cicd-demo:${env.commit_hash}"
+//       }
+//     }
   }
 }
 
