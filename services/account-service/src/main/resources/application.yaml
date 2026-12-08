@@ -9,17 +9,20 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: ${JWT_ISSUER_URI:http://localhost:8080/realms/bank-realm}
+          issuer-uri: ${JWT_ISSUER_URI:http://keycloak:8085/realms/bank-realm}
+          jwk-set-uri: http://host.docker.internal:8085/realms/bank-realm/protocol/openid-connect/certs
       client:
         registration:
           account-service:
             provider: keycloak
             client-id: account-service
-            client-secret: ${SERVICE_CLIENT_SECRET:5SoVhuhbJMLvGwxF83SnMNLWx1voOgdz} #hardcoded value for local dev
+            client-secret: ${SERVICE_CLIENT_SECRET:dNc8q3gFBypsGc3rtMYYmMX4FKOAU9Jl} #hardcoded value for local dev
             authorization-grant-type: client_credentials
         provider:
           keycloak:
-            issuer-uri: ${JWT_ISSUER_URI:http://localhost:8080/realms/bank-realm}
+            #            issuer-uri: http://keycloak:8085/realms/bank-realm
+            token-uri: http://host.docker.internal:8085/realms/bank-realm/protocol/openid-connect/token
+            jwk-set-uri: http://host.docker.internal:8085/realms/bank-realm/protocol/openid-connect/certs
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/bank}
     username: ${DB_USERNAME:bank}
@@ -59,3 +62,10 @@ management:
 bank:
   notification-service:
     base-url: ${NOTIFICATION_SERVICE_URL:http://notification-service}
+
+logging:
+  level:
+    root: INFO
+    org:
+      springframework:
+        security: DEBUG

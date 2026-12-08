@@ -26,10 +26,10 @@ appVersion: "1.16.0"
 
 dependencies:
 
-#  - name: spring
-#    alias: account-service
-#    repository: "file://./charts/spring"
-#    version: 1.0
+  - name: spring
+    alias: account-service
+    repository: "file://./charts/spring"
+    version: 1.0
 
 #  - name: spring
 #    alias: cash-service

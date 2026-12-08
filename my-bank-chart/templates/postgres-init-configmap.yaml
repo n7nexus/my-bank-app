@@ -4,4 +4,4 @@ metadata:
   name: postgres-init-scripts
 data:
   init.sh: |-
-  {{ .Files.Get "files/init.sh" | indent 4 }}
+{{ .Files.Get "files/init.sh" | nindent 4 }}

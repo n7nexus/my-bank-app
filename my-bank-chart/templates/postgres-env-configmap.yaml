@@ -9,4 +9,4 @@ data:
   ACCOUNT_POSTGRES_DB_SCHEMA: "account"
   TRANSFER_POSTGRES_DB_SCHEMA: "transfer"
   CASH_POSTGRES_DB_SCHEMA: "cash"
-  POSTGRES_PASSWORD: "postgres"
+

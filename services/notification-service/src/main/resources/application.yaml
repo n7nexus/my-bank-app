@@ -1,5 +1,5 @@
 server:
-  port: ${PORT:80}
+  port: ${PORT:8089}
   address: 0.0.0.0
 
 spring:
@@ -9,17 +9,20 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: ${JWT_ISSUER_URI:http://localhost:8080/realms/bank-realm}
+          issuer-uri: ${JWT_ISSUER_URI:http://keycloak:8085/realms/bank-realm}
+          jwk-set-uri: http://host.docker.internal:8085/realms/bank-realm/protocol/openid-connect/certs
       client:
         registration:
           notification-service:
             provider: keycloak
             client-id: notification-service
-            client-secret: ${SERVICE_CLIENT_SECRET::kmem4rZ7Lv2RXN3G5Z79UbFCfDvTZw6z} #hardcoded value for local dev
+            client-secret: ${SERVICE_CLIENT_SECRET::gt5W5jlZHw3iu0BAGJE0P8kJG9EzFRzR} #hardcoded value for local dev
             authorization-grant-type: client_credentials
         provider:
           keycloak:
-            issuer-uri: ${JWT_ISSUER_URI:http://localhost:8080/realms/bank-realm}
+#            issuer-uri: http://keycloak:8085/realms/bank-realm
+            token-uri: http://host.docker.internal:8085/realms/bank-realm/protocol/openid-connect/token
+            jwk-set-uri: http://host.docker.internal:8085/realms/bank-realm/protocol/openid-connect/certs
 
 management:
   endpoints:

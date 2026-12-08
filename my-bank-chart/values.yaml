@@ -160,16 +160,29 @@ tolerations: []
 
 affinity: {}
 
+global:
+  postgresql:
+    auth:
+      postgresPassword: "postgres"
+
 postgresql:
   primary:
+    extraEnvVarsCM: "postgres-init-env"
     initdb:
-      scriptsConfigMap: "potgres-init-scripts"
-      extraEnvVarsCM: "postgres-init-env"
+      scriptsConfigMap: "postgres-init-scripts"
 
-global:
-  # Общие переменные, требуемые всеми сервисами
-  jwtIssuerUri: "http://keycloak:8080/realms/bank-realm"
+notification-service:
+  name: notification-service
+  image: notification-service:1.0
 
-  dbUrl: "jdbc:postgresql://postgres:5432/bank"
-  dbUsername: "bank"
-  dbPassword: "bank"  # В production рекомендуется использовать Secret
+account-service:
+  name: account-service
+  image: account-service:1.0
+
+cash-service:
+  name: cash-service
+  image: cash-service:1.0
+
+transfer-service:
+  name: transfer-service
+  image: transfer-service:1.0
