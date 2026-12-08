@@ -15,7 +15,7 @@ public class CashExceptionHandler {
         return ResponseEntity.status(e.getStatusCode()).body(e.getResponseBodyAsString());
     }
 
-    @ExceptionHandler( WebClientResponseException.class )
+    @ExceptionHandler( ServiceUnavailableException.class )
     public ResponseEntity<String> handleServiceUnavailableException(ServiceUnavailableException e) {
         return ResponseEntity.status(HttpStatusCode.valueOf(500)).body(e.getMessage());
     }

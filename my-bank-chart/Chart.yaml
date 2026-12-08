@@ -31,15 +31,15 @@ dependencies:
     repository: "file://./charts/spring"
     version: 1.0
 
-#  - name: spring
-#    alias: cash-service
-#    repository: "file://./charts/spring"
-#    version: 1.0
-#
-#  - name: spring
-#    alias: transfer-service
-#    repository: "file://./charts/spring"
-#    version: 1.0
+  - name: spring
+    alias: cash-service
+    repository: "file://./charts/spring"
+    version: 1.0
+
+  - name: spring
+    alias: transfer-service
+    repository: "file://./charts/spring"
+    version: 1.0
 
   - name: spring
     alias: notification-service
