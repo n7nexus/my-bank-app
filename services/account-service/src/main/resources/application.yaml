@@ -1,11 +1,7 @@
 server:
-  port: ${PORT:8100}
+  port: ${PORT:80}
   address: 0.0.0.0
   
-consul:
-  address: ${CONSUL_ADDRESS:host.docker.internal}
-  port: ${CONSUL_PORT:8500}
-
 spring:
   application:
     name: account-service
@@ -13,39 +9,20 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: ${JWT_ISSUER_URI:http://localhost:8080/realms/bank-realm}
+          issuer-uri: ${JWT_ISSUER_URI:http://keycloak:8085/realms/bank-realm}
+          jwk-set-uri: http://host.docker.internal:8085/realms/bank-realm/protocol/openid-connect/certs
       client:
         registration:
           account-service:
             provider: keycloak
             client-id: account-service
-            client-secret: ${SERVICE_CLIENT_SECRET:5SoVhuhbJMLvGwxF83SnMNLWx1voOgdz} #hardcoded value for local dev
+            client-secret: ${SERVICE_CLIENT_SECRET} #hardcoded value for local dev
             authorization-grant-type: client_credentials
         provider:
           keycloak:
-            issuer-uri: ${JWT_ISSUER_URI:http://localhost:8080/realms/bank-realm}
-  config:
-    import: "optional:consul:"
-  cloud:
-    consul:
-      host: ${consul.address}
-      port: ${consul.port}
-      discovery:
-#        ip-address: ${consul.address} //для локальной разработки
-        prefer-ip-address: true
-        enabled: true
-        health-check-interval: 15s
-        health-check-timeout: 3s
-      config:
-        format: YAML
-        enabled: true            # Включаем Consul Config для внешней конфигурации
-        prefix: config           # Префикс в KV-хранилище Consul (по умолчанию "config")
-        watch:
-          enabled: true
-          wait-time: 30
-        data-key: data
-        defaultContext: application
-
+            #            issuer-uri: http://keycloak:8085/realms/bank-realm
+            token-uri: http://host.docker.internal:8085/realms/bank-realm/protocol/openid-connect/token
+            jwk-set-uri: http://host.docker.internal:8085/realms/bank-realm/protocol/openid-connect/certs
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/bank}
     username: ${DB_USERNAME:bank}
@@ -53,12 +30,14 @@ spring:
     driver-class-name: org.postgresql.Driver
 
     hikari:
-      pool-name: MyHikariPool
+      pool-name: MyHikariPool1
       maximum-pool-size: 20
       minimum-idle: 5
       connection-timeout: 30000
       idle-timeout: 600000
-      max-lifetime: 1800000
+      max-lifetime: 270000
+      keepalive-time: 180000
+      validation-timeout: 3000
       connection-test-query: SELECT 1
       schema: account
 
@@ -85,3 +64,10 @@ management:
 bank:
   notification-service:
     base-url: ${NOTIFICATION_SERVICE_URL:http://notification-service}
+
+logging:
+  level:
+    root: INFO
+    org:
+      springframework:
+        security: DEBUG
