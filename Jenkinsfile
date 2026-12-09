@@ -48,8 +48,14 @@ pipeline {
         }
       }
     }
-
+    stage('helm dependencies') {
+      bat "dependency update ./%CHART_DIR%/"
+      bat "dependency build ./%CHART_DIR%/"
+    }
     stage('deploy') {
+      input {
+        message "Proceed deploy"
+      }
       steps {
         script {
           def ciValues = """
