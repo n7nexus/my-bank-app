@@ -49,8 +49,10 @@ pipeline {
       }
     }
     stage('helm dependencies') {
-      bat "dependency update ./%CHART_DIR%/"
-      bat "dependency build ./%CHART_DIR%/"
+      steps {
+        bat "dependency update ./%CHART_DIR%/"
+        bat "dependency build ./%CHART_DIR%/"
+      }
     }
     stage('deploy') {
       input {
