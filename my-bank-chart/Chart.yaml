@@ -49,19 +49,19 @@ dependencies:
   - name: postgresql
     version: "18.2.3"
     repository: "oci://registry-1.docker.io/bitnamicharts"
-#    condition: postgresql.enabled
-#  - name: kafka
-#    repository: https://helm-charts.itboon.top/kafka
-#    version: "*"
-#
-#  - name: zipkin
-#    repository: https://zipkin.io/zipkin-helm
-#    version: "*"
-#
-#  - name: kube-prometheus-stack
-#    repository: https://prometheus-community.github.io/helm-charts
-#    version: "*"
-#
-#  - name: elk
-#    repository: "file://charts/elk"
-#    version: 1.0
+
+  - name: kafka
+    repository: https://helm-charts.itboon.top/kafka
+    version: "*"
+
+  - name: zipkin
+    repository: https://zipkin.io/zipkin-helm
+    version: "*"
+
+  - name: kube-prometheus-stack
+    repository: https://prometheus-community.github.io/helm-charts
+    version: "*"
+
+  - name: elk
+    repository: "file://charts/elk"
+    version: 1.0
