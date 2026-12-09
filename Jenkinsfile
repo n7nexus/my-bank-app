@@ -3,6 +3,8 @@ pipeline {
 
   environment {
     commit_hash = bat(script: '@git rev-parse --short HEAD', returnStdout: true).trim()
+    CHART_DIR   = "my-bank-chart"
+    RELEASE     = "bank-app"
   }
 
   stages {
@@ -19,11 +21,11 @@ pipeline {
             tagImage('webui', './webui')
           }
         }
-        stage('gateway-image') {
-          steps {
-            tagImage('gateway', './gateway')
-          }
-        }
+//         stage('gateway-image') {
+//           steps {
+//             tagImage('gateway', './gateway')
+//           }
+//         }
         stage('account-service-image') {
           steps {
             tagImage('account-service', './services/account-service')
@@ -36,22 +38,45 @@ pipeline {
         }
         stage('transfer-service-image') {
           steps {
-            tagImage('transfer', './services/transfer-service')
+            tagImage('transfer-service', './services/transfer-service')
           }
         }
         stage('notification-service-image') {
           steps {
-            tagImage('notification', './services/notification-service')
+            tagImage('notification-service', './services/notification-service')
           }
         }
       }
     }
 
-//     stage('deploy') {
-//       steps {
-//         bat "helm upgrade my_bank_app ./my-bank-chart --install --set image=local/spring-cicd-demo:${env.commit_hash}"
-//       }
-//     }
+    stage('deploy') {
+      steps {
+        script {
+          def ciValues = """
+account-service:
+  image: account-service:${env.commit_hash}
+cash-service:
+  image: cash-service:${env.commit_hash}
+transfer-service:
+  image: transfer-service:${env.commit_hash}
+notification-service:
+  image: notification-service:${env.commit_hash}
+"""
+            writeFile file: 'values-ci.yaml', text: ciValues
+        }
+        bat """
+          helm install %RELEASE% ./%CHART_DIR% ^
+            -f ./%CHART_DIR%/values.yaml ^
+            -f ./%CHART_DIR%/values-secret.yaml ^
+            -f values-ci.yaml ^
+        """
+      }
+    }
+    post {
+      always {
+          bat 'del values-ci.yaml 2>NUL || echo no file'
+      }
+    }
   }
 }
 
