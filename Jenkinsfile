@@ -72,10 +72,10 @@ notification-service:
         """
       }
     }
-    post {
-      always {
-          bat 'del values-ci.yaml 2>NUL || echo no file'
-      }
+  }
+  post {
+    always {
+        bat 'del values-ci.yaml 2>NUL || echo no file'
     }
   }
 }
