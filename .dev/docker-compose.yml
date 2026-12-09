@@ -20,5 +20,12 @@ services:
       - "8085:8080"
     volumes:
       - ./keycloak/realms/:/opt/keycloak/data/import/
+    networks:
+      - shared_net
     extra_hosts:
       - "host.docker.internal:host-gateway"
+
+networks:
+  shared_net:
+    name: shared_net # точное имя сети в Docker
+    driver: bridge
