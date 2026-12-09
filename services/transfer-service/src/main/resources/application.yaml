@@ -16,7 +16,7 @@ spring:
           transfer-service:
             provider: keycloak
             client-id: transfer-service
-            client-secret: ${SERVICE_CLIENT_SECRET:jEndGa6lmguNgww0C38dnZncKgE8tTcH}
+            client-secret: ${SERVICE_CLIENT_SECRET}
             authorization-grant-type: client_credentials
         provider:
           keycloak:

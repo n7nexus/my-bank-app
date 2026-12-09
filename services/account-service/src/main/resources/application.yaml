@@ -16,7 +16,7 @@ spring:
           account-service:
             provider: keycloak
             client-id: account-service
-            client-secret: ${SERVICE_CLIENT_SECRET:wCMKrDUp3ay88ai9zxjWPzDA8rZMn1Hu} #hardcoded value for local dev
+            client-secret: ${SERVICE_CLIENT_SECRET} #hardcoded value for local dev
             authorization-grant-type: client_credentials
         provider:
           keycloak:

@@ -16,7 +16,7 @@ spring:
           notification-service:
             provider: keycloak
             client-id: notification-service
-            client-secret: ${SERVICE_CLIENT_SECRET::gt5W5jlZHw3iu0BAGJE0P8kJG9EzFRzR} #hardcoded value for local dev
+            client-secret: ${SERVICE_CLIENT_SECRET} #hardcoded value for local dev
             authorization-grant-type: client_credentials
         provider:
           keycloak:

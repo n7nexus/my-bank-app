@@ -22,3 +22,5 @@ spec:
                 name: "{{ .Release.Name }}-{{ .Chart.Name }}-config"
             - configMapRef:
                 name: "{{ .Release.Name }}-spring-common-config"
+            - secretRef:
+                name: "{{ .Values.name }}-secret"

@@ -163,11 +163,15 @@ affinity: {}
 global:
   postgresql:
     auth:
-      postgresPassword: "postgres"
+      existingSecret: postgres-bank-credentials
+      secretKeys:
+        adminPasswordKey: postgres-password
+#      postgresPassword: "postgres"
 
 postgresql:
   primary:
     extraEnvVarsCM: "postgres-init-env"
+    extraEnvVarsSecret: "postgres-bank-credentials"
     initdb:
       scriptsConfigMap: "postgres-init-scripts"
 
