@@ -29,22 +29,22 @@ dependencies:
   - name: spring
     alias: account-service
     repository: "file://./charts/spring"
-    version: 1.0
+    version: 1.0.0
 
   - name: spring
     alias: cash-service
     repository: "file://./charts/spring"
-    version: 1.0
+    version: 1.0.0
 
   - name: spring
     alias: transfer-service
     repository: "file://./charts/spring"
-    version: 1.0
+    version: 1.0.0
 
   - name: spring
     alias: notification-service
     repository: "file://./charts/spring"
-    version: 1.0
+    version: 1.0.0
 
   - name: postgresql
     version: "18.2.3"

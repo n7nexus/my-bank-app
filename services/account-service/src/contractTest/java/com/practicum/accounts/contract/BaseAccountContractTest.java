@@ -6,6 +6,7 @@ import com.practicum.accounts.exception.NoSuchAccountException;
 import com.practicum.accounts.exception.NotEnoughMoneyException;
 import com.practicum.accounts.service.AccountService;
 import com.practicum.accounts.service.MoneyService;
+import com.practicum.accounts.service.OutboxPublisher;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,12 +26,7 @@ import static org.mockito.AdditionalMatchers.gt;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
-@SpringBootTest(properties = {
-        "spring.config.import=",                    // Явно очистить, без импорта
-        "spring.cloud.consul.enabled=false",
-        "spring.cloud.consul.config.watch.enabled=false",
-        "spring.cloud.consul.discovery.catalog-services-watch.enabled=false"
-})
+@SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("contract-test")
 @ImportAutoConfiguration(exclude = LiquibaseAutoConfiguration.class)
@@ -44,6 +40,9 @@ public abstract class BaseAccountContractTest {
 
     @MockitoBean
     protected MoneyService moneyService;
+
+    @MockitoBean
+    protected OutboxPublisher outboxPublisher;
 
     @BeforeEach
     void setup() throws NoSuchAccountException, NotEnoughMoneyException {

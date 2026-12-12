@@ -3,6 +3,8 @@ package com.practicum.cash;
 import com.practicum.cash.client.AccountClient;
 import com.practicum.cash.dto.CashRequest;
 import com.practicum.cash.model.CashAction;
+import com.practicum.cash.service.CashService;
+import com.practicum.cash.service.OutboxPublisher;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.ImportAutoConfiguration;
@@ -10,8 +12,10 @@ import org.springframework.boot.liquibase.autoconfigure.LiquibaseAutoConfigurati
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.cloud.contract.stubrunner.spring.AutoConfigureStubRunner;
 import org.springframework.cloud.contract.stubrunner.spring.StubRunnerProperties;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.HttpStatus;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.web.reactive.function.client.WebClientResponseException;
 
 import java.math.BigDecimal;
@@ -27,10 +31,17 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 )
 
 @ImportAutoConfiguration(exclude = LiquibaseAutoConfiguration.class)
+@Import(TestOAuth2Config.class)
 public class AccountClientContractTest {
 
     @Autowired
     private AccountClient accountsClient;
+
+    @MockitoBean
+    private CashService cashService;
+
+    @MockitoBean
+    private OutboxPublisher outboxPublisher;
 
     @Test
     void shoudPutCashSuccessfully() {

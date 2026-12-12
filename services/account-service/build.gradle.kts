@@ -42,7 +42,7 @@ dependencies {
 	annotationProcessor("org.projectlombok:lombok")
 	annotationProcessor("org.mapstruct:mapstruct-processor:$mapstructVersion")
 
-//	testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
+	testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
 	testImplementation("org.springframework.boot:spring-boot-starter-test")
 	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
 	testImplementation("org.springframework.cloud:spring-cloud-starter-contract-verifier:5.0.1")
@@ -50,8 +50,8 @@ dependencies {
 		exclude(group = "org.springframework", module = "spring-webmvc")
 		exclude(group = "org.springframework", module = "spring-test")
 	}
-	testImplementation("com.h2database:h2")
-	testRuntimeOnly("com.h2database:h2")
+//	testImplementation("com.h2database:h2")
+//	testRuntimeOnly("com.h2database:h2")
 
 	testCompileOnly("org.projectlombok:lombok")
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")

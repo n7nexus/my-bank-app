@@ -59,3 +59,7 @@ dependencyManagement {
 tasks.withType<Test> {
 	useJUnitPlatform()
 }
+
+tasks.test {
+	dependsOn(":services:account-service:publishToMavenLocal")
+}

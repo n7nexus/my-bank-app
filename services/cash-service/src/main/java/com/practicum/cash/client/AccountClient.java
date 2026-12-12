@@ -8,6 +8,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
+import org.springframework.web.reactive.function.client.WebClientResponseException;
 
 @Service
 @RequiredArgsConstructor
@@ -32,6 +33,9 @@ public class AccountClient {
         } else {
             // В противном случае это реальная ошибка вызова
             log.error("Fallback вызван из-за ошибки при вызове Account Service. Тип ошибки: {}", throwable.getClass().getName(), throwable);
+            if (throwable instanceof WebClientResponseException.BadRequest badRequest) {
+                throw badRequest; // пробрасываем дальше
+            }
         }
         return null;
     }

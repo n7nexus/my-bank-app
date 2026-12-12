@@ -42,7 +42,7 @@ public class AccountsClientConfig {
     @Primary
     public WebClient accountWebClient(
             OAuth2AuthorizedClientManager authorizedClientManager,
-            @Value("${bank.accounts-service.base-url}") String accountsServiceBaseUrl,
+            @Value("${bank.account-service.base-url}") String accountsServiceBaseUrl,
             WebClient.Builder builder
     ) {
         ServletOAuth2AuthorizedClientExchangeFilterFunction oauth2 = new ServletOAuth2AuthorizedClientExchangeFilterFunction(

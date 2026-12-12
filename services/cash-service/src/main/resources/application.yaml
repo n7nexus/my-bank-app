@@ -61,7 +61,7 @@ management:
       show-details: always
 
 bank:
-  accounts-service:
+  account-service:
     base-url: ${ACCOUNT_SERVICE_URL:http://account-service}
   notification-service:
     base-url: ${NOTIFICATION_SERVICE_URL:http://notification-service}

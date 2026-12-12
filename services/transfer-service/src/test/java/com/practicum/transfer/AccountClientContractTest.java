@@ -2,6 +2,8 @@ package com.practicum.transfer;
 
 import com.practicum.transfer.client.AccountClient;
 import com.practicum.transfer.dto.TransferRequest;
+import com.practicum.transfer.service.OutboxPublisher;
+import com.practicum.transfer.service.TransferService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.ImportAutoConfiguration;
@@ -9,8 +11,10 @@ import org.springframework.boot.liquibase.autoconfigure.LiquibaseAutoConfigurati
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.cloud.contract.stubrunner.spring.AutoConfigureStubRunner;
 import org.springframework.cloud.contract.stubrunner.spring.StubRunnerProperties;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.HttpStatus;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.web.reactive.function.client.WebClientResponseException;
 
 import java.math.BigDecimal;
@@ -26,10 +30,17 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 )
 
 @ImportAutoConfiguration(exclude = LiquibaseAutoConfiguration.class)
+@Import(TestOAuth2Config.class)
 public class AccountClientContractTest {
 
     @Autowired
     private AccountClient accountsClient;
+
+    @MockitoBean
+    private TransferService transferService;
+
+    @MockitoBean
+    private OutboxPublisher outboxPublisher;
 
     @Test
     void shoudTransferSuccessfully() {
@@ -53,7 +64,7 @@ public class AccountClientContractTest {
 
     @Test
     void shoudTransferUnsuccessfullyNoSuchAccount() {
-        var exception = assertThrows(WebClientResponseException.class,
+        var exception = assertThrows(WebClientResponseException.BadRequest.class,
                 () -> accountsClient.transfer(
                         new TransferRequest("tu1", "tu3", BigDecimal.valueOf(100))
                 )
