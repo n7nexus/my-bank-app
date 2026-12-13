@@ -11,5 +11,5 @@ spec:
     - name: wget
       image: busybox
       command: ['wget']
-      args: ['{{ .Values.name }}:{{ .Values.service.port }}']
+      args: ['{{ .Values.name }}:{{ .Values.service.port }}/actuator/health']
   restartPolicy: Never
