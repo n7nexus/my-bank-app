@@ -73,7 +73,7 @@ notification-service:
             writeFile file: 'values-ci.yaml', text: ciValues
         }
         bat """
-          helm upgrage --install %RELEASE% ./%CHART_DIR% ^
+          helm upgrade --install %RELEASE% ./%CHART_DIR% ^
             -f ./%CHART_DIR%/values.yaml ^
             -f ./%CHART_DIR%/values-secret.yaml ^
             -f values-ci.yaml ^
