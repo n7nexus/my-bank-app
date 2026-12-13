@@ -36,6 +36,9 @@ public class AccountClient {
             if (throwable instanceof WebClientResponseException.BadRequest badRequest) {
                 throw badRequest; // пробрасываем дальше
             }
+            if (throwable instanceof WebClientResponseException.Forbidden forbiddenRequest) {
+                throw forbiddenRequest; // пробрасываем дальше
+            }
         }
         return null;
     }

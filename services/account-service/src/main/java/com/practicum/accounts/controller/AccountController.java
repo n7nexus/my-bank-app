@@ -3,6 +3,7 @@ package com.practicum.accounts.controller;
 import com.practicum.accounts.dto.account.AccountInfo;
 import com.practicum.accounts.dto.account.AccountShortInfo;
 import com.practicum.accounts.dto.account.AccountUpdateInfo;
+import com.practicum.accounts.exception.ForbiddenException;
 import com.practicum.accounts.service.AccountService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -17,18 +18,24 @@ import java.util.List;
 @Slf4j
 public class AccountController {
 
+    public static final String PREFERRED_USERNAME = "preferred_username";
     private final AccountService accountService;
 
     @PostMapping("/")
     @PreAuthorize("hasRole('USER')")
     public AccountInfo createOrUpdateAccount(@RequestBody AccountUpdateInfo accountInfo, JwtAuthenticationToken authentication) {
-        return accountService.createOrUpdateAccount(authentication.getToken().getClaimAsString("preferred_username"), accountInfo);
+        return accountService.createOrUpdateAccount(authentication.getToken().getClaimAsString(PREFERRED_USERNAME), accountInfo);
     }
 
     @GetMapping("/{accountId}")
     @PreAuthorize("hasRole('USER')")
-    public AccountInfo getAccountInfo(@PathVariable("accountId") String accountId) {
-        return accountService.getAccountInfo(accountId);
+    public AccountInfo getAccountInfo(@PathVariable("accountId") String accountId, JwtAuthenticationToken authentication) throws ForbiddenException {
+        log.info(authentication.getToken().getClaimAsString(PREFERRED_USERNAME));
+        if(accountId.equals(authentication.getToken().getClaimAsString(PREFERRED_USERNAME))) {
+            log.info("Performing cash operation");
+            return accountService.getAccountInfo(accountId);
+        }
+        throw new ForbiddenException();
     }
 
     @GetMapping("/")

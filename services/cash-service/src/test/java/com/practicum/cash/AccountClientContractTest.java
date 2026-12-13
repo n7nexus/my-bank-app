@@ -45,7 +45,7 @@ public class AccountClientContractTest {
 
     @Test
     void shoudPutCashSuccessfully() {
-        var result = accountsClient.cashEdit(new CashRequest("tu1", BigDecimal.valueOf(200), CashAction.PUT));
+        var result = accountsClient.cashEdit(new CashRequest("1", "tu1", BigDecimal.valueOf(200), CashAction.PUT));
 
 
         assertEquals("Денис", result.fullName());
@@ -54,27 +54,27 @@ public class AccountClientContractTest {
 
     @Test
     void shoudPutCashUnsuccessfully() {
-        var exception = assertThrows(WebClientResponseException.class, () -> accountsClient.cashEdit(new CashRequest("tu3", BigDecimal.valueOf(200), CashAction.PUT)));
+        var exception = assertThrows(WebClientResponseException.class, () -> accountsClient.cashEdit(new CashRequest("2","tu3", BigDecimal.valueOf(200), CashAction.PUT)));
         assertEquals(HttpStatus.BAD_REQUEST, exception.getStatusCode());
     }
 
     @Test
     void shoudGetCashSuccessfully() {
-        var result = accountsClient.cashEdit(new CashRequest("tu1", BigDecimal.valueOf(200), CashAction.GET));
+        var result = accountsClient.cashEdit(new CashRequest("3","tu1", BigDecimal.valueOf(200), CashAction.GET));
 
         assertEquals("Денис", result.fullName());
         assertEquals(BigDecimal.valueOf(400), result.amount());
     }
 
     @Test
-    void shoudGetCashUnsuccessfullyNotEnoughMoney() {
-        var exception = assertThrows(WebClientResponseException.class, () -> accountsClient.cashEdit(new CashRequest("tu1", BigDecimal.valueOf(500), CashAction.GET)));
+    void shoudGetCashUnsuccessfullyNoSuchAccount() {
+        var exception = assertThrows(WebClientResponseException.class, () -> accountsClient.cashEdit(new CashRequest("4","tu3", BigDecimal.valueOf(200), CashAction.GET)));
         assertEquals(HttpStatus.BAD_REQUEST, exception.getStatusCode());
     }
 
     @Test
-    void shoudGetCashUnsuccessfullyNoSuchAccount() {
-        var exception = assertThrows(WebClientResponseException.class, () -> accountsClient.cashEdit(new CashRequest("tu3", BigDecimal.valueOf(200), CashAction.GET)));
+    void shoudGetCashUnsuccessfullyNotEnoughMoney() {
+        var exception = assertThrows(WebClientResponseException.class, () -> accountsClient.cashEdit(new CashRequest("5","tu1", BigDecimal.valueOf(500), CashAction.GET)));
         assertEquals(HttpStatus.BAD_REQUEST, exception.getStatusCode());
     }
 }

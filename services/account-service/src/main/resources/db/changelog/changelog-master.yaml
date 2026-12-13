@@ -3,3 +3,5 @@ databaseChangeLog:
         file: db/changelog/v1/001-create-account-table.yaml
     - include:
         file: db/changelog/v1/002-create-outbox-table.yaml
+    - include:
+        file: db/changelog/v1/003-create-operation-table.yaml

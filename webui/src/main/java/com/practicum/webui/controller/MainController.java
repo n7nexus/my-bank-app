@@ -25,6 +25,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 
 /**
@@ -168,18 +169,21 @@ public class MainController {
             @AuthenticationPrincipal OidcUser oidcUser,
             RedirectAttributes redirectAttributes) {
 
-        List<String> errors = new ArrayList<>();
+        String operationId = UUID.randomUUID().toString();
+        List<String> errs = new ArrayList<>();
         try {
-            var response = cashClient.editCash(new CashRequest(oidcUser.getPreferredUsername(), value, action));
+            var response = cashClient.editCash(new CashRequest(operationId, oidcUser.getPreferredUsername(), value, action));
             if (response == null) {
-                errors.add("Что-то пошло не так, сервис временно недоступен!");
+                errs.add("Что-то пошло не так, сервис временно недоступен!");
             }
         } catch (WebClientResponseException e) {
-            errors.add(formatWebClientExceptionMessage(e));
+            errs.add(formatWebClientExceptionMessage(e));
         }
 
-        redirectAttributes.addFlashAttribute(ERRORS_ATTRIBUTE, errors);
-        redirectAttributes.addFlashAttribute(INFO_ATTRIBUTE, "Операция выполнена успешно");
+        redirectAttributes.addFlashAttribute(ERRORS_ATTRIBUTE, errs);
+        if(!errs.isEmpty()) {
+            redirectAttributes.addFlashAttribute(INFO_ATTRIBUTE, "Операция выполнена успешно");
+        }
 
         return REDIRECT_ACCOUNT;
     }
@@ -204,8 +208,9 @@ public class MainController {
     ) {
 
         List<String> errors = new ArrayList<>();
+        String operationId = UUID.randomUUID().toString();
         try {
-            var response = transferClient.transfer(new TransferRequest(oidcUser.getPreferredUsername(), login, value));
+            var response = transferClient.transfer(new TransferRequest(operationId, oidcUser.getPreferredUsername(), login, value));
             if (response == null) {
                 errors.add("Что-то пошло не так, сервис временно недоступен!");
             }
@@ -214,7 +219,9 @@ public class MainController {
         }
 
         redirectAttributes.addFlashAttribute(ERRORS_ATTRIBUTE, errors);
-        redirectAttributes.addFlashAttribute(INFO_ATTRIBUTE, "Перевод выполнен успешно");
+        if(!errors.isEmpty()) {
+            redirectAttributes.addFlashAttribute(INFO_ATTRIBUTE, "Перевод выполнен успешно");
+        }
 
         return REDIRECT_ACCOUNT;
     }

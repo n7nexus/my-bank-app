@@ -1,11 +1,13 @@
 package com.practicum.accounts.contract;
 
+
 import com.practicum.accounts.dto.account.AccountInfo;
 import com.practicum.accounts.dto.cash.CashInfo;
 import com.practicum.accounts.exception.NoSuchAccountException;
 import com.practicum.accounts.exception.NotEnoughMoneyException;
 import com.practicum.accounts.service.AccountService;
 import com.practicum.accounts.service.MoneyService;
+import com.practicum.accounts.service.OperationWriter;
 import com.practicum.accounts.service.OutboxPublisher;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 import org.junit.jupiter.api.BeforeEach;
@@ -17,10 +19,12 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 
 import static org.mockito.AdditionalMatchers.gt;
 import static org.mockito.ArgumentMatchers.any;
@@ -44,11 +48,20 @@ public abstract class BaseAccountContractTest {
     @MockitoBean
     protected OutboxPublisher outboxPublisher;
 
+    @MockitoBean
+    protected OperationWriter operationWriter;
+
+    @Autowired
+    protected JsonMapper jsonMapper;
+
+
     @BeforeEach
     void setup() throws NoSuchAccountException, NotEnoughMoneyException {
         RestAssuredMockMvc.mockMvc(mockMvc);
 
         var listOfActiveAccs = List.of("tu1", "tu2");
+
+        doReturn(Optional.empty()).when(operationWriter).getOperationResult(any(), any());
 
         when(accountService.getAccountInfo("tu1"))
                 .thenReturn(new AccountInfo("tu1", "Денис", LocalDate.of(1999, 11, 12), BigDecimal.valueOf(200)));

@@ -20,6 +20,7 @@ import org.springframework.cloud.contract.spec.Contract
                     )
                 }
                 body (
+                        operationId: '1',
                         accountId: 'tu1',
                         amount: 200,
                         action: 'PUT'
@@ -54,6 +55,7 @@ import org.springframework.cloud.contract.spec.Contract
                     )
                 }
                 body (
+                        operationId: '2',
                         accountId: 'tu3',
                         amount: 200,
                         action: 'PUT'
@@ -81,6 +83,7 @@ import org.springframework.cloud.contract.spec.Contract
                     )
                 }
                 body (
+                        operationId: '3',
                         accountId: 'tu1',
                         amount: 200,
                         action: 'GET'
@@ -115,6 +118,7 @@ import org.springframework.cloud.contract.spec.Contract
                     )
                 }
                 body (
+                        operationId: '4',
                         accountId: 'tu3',
                         amount: 200,
                         action: 'GET'
@@ -142,6 +146,7 @@ import org.springframework.cloud.contract.spec.Contract
                     )
                 }
                 body (
+                        operationId: '5',
                         accountId: 'tu1',
                         amount: 500,
                         action: 'GET'

@@ -3,6 +3,7 @@ package com.practicum.cash.controller;
 import com.practicum.cash.client.AccountClient;
 import com.practicum.cash.dto.CashInfo;
 import com.practicum.cash.dto.CashRequest;
+import com.practicum.cash.exception.ForbiddenException;
 import com.practicum.cash.service.CashService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -30,7 +31,7 @@ public class CashController {
             log.info("Performing cash operation");
             return service.cashEdit(request);
         }
-        throw new UnsupportedOperationException();
+        throw new ForbiddenException();
     }
 
 }

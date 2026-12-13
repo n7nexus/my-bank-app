@@ -45,7 +45,7 @@ public class AccountClientContractTest {
     @Test
     void shoudTransferSuccessfully() {
         var result = accountsClient.transfer(
-                new TransferRequest("tu1", "tu2", BigDecimal.valueOf(200))
+                new TransferRequest("6","tu1", "tu2", BigDecimal.valueOf(200))
         );
 
         assertEquals("Денис", result.fullName());
@@ -56,7 +56,7 @@ public class AccountClientContractTest {
     void shoudTransferUnsuccessfullyNotEnoughMoney() {
         var exception = assertThrows(WebClientResponseException.class,
                 () -> accountsClient.transfer(
-                        new TransferRequest("tu1", "tu2", BigDecimal.valueOf(500))
+                        new TransferRequest("7","tu1", "tu2", BigDecimal.valueOf(500))
                 )
         );
         assertEquals(HttpStatus.BAD_REQUEST, exception.getStatusCode());
@@ -66,7 +66,7 @@ public class AccountClientContractTest {
     void shoudTransferUnsuccessfullyNoSuchAccount() {
         var exception = assertThrows(WebClientResponseException.BadRequest.class,
                 () -> accountsClient.transfer(
-                        new TransferRequest("tu1", "tu3", BigDecimal.valueOf(100))
+                        new TransferRequest("8","tu1", "tu3", BigDecimal.valueOf(100))
                 )
         );
         assertEquals(HttpStatus.BAD_REQUEST, exception.getStatusCode());
