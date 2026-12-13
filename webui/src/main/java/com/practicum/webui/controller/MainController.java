@@ -181,7 +181,7 @@ public class MainController {
         }
 
         redirectAttributes.addFlashAttribute(ERRORS_ATTRIBUTE, errs);
-        if(!errs.isEmpty()) {
+        if(errs.isEmpty()) {
             redirectAttributes.addFlashAttribute(INFO_ATTRIBUTE, "Операция выполнена успешно");
         }
 
@@ -219,7 +219,7 @@ public class MainController {
         }
 
         redirectAttributes.addFlashAttribute(ERRORS_ATTRIBUTE, errors);
-        if(!errors.isEmpty()) {
+        if(errors.isEmpty()) {
             redirectAttributes.addFlashAttribute(INFO_ATTRIBUTE, "Перевод выполнен успешно");
         }
 
