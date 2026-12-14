@@ -3,3 +3,5 @@ databaseChangeLog:
         file: db/changelog/v1/001-create-cash-transaction-table.yaml
     - include:
         file: db/changelog/v1/002-create-cash-outbox-table.yaml
+    - include:
+        file: db/changelog/v1/003-alter-cash-outbox-table.yaml

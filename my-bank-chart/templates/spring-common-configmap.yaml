@@ -1,0 +1,16 @@
+# my-bank-chart/templates/common-configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-spring-common-config
+  labels:
+    app.kubernetes.io/managed-by: {{ .Release.Service }}
+data:
+  # Пример общих данных для всех сервисов
+  PORT: "80"
+  JWT_ISSUER_URI: "http://keycloak:8085/realms/bank-realm"
+  DB_URL: "jdbc:postgresql://bank-app-postgresql:5432/bank"
+  DB_USERNAME: "bank"
+  DB_PASSWORD: "bank"
+  NOTIFICATION_SERVICE_URL: "http://notification-service"
+  ACCOUNT_SERVICE_URL: "http://account-service"

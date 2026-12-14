@@ -1,0 +1,75 @@
+databaseChangeLog:
+  - changeSet:
+      id: 4
+      author: Denis Sablukov
+      comment: "Alter outbox table to match OutboxEvent entity"
+      changes:
+        - addColumn:
+            tableName: outbox
+            columns:
+              - column:
+                  name: event_id
+                  type: UUID
+        - update:
+            tableName: outbox
+            columns:
+              - column:
+                  name: event_id
+                  valueComputed: gen_random_uuid()
+            where: event_id IS NULL
+        - addNotNullConstraint:
+            tableName: outbox
+            columnName: event_id
+            columnDataType: UUID
+        - addUniqueConstraint:
+            tableName: outbox
+            columnNames: event_id
+            constraintName: uk_outbox_event_id
+        - addColumn:
+            tableName: outbox
+            columns:
+              - column:
+                  name: locked_by
+                  type: VARCHAR(255)
+        - addColumn:
+            tableName: outbox
+            columns:
+              - column:
+                  name: locked_until
+                  type: TIMESTAMP
+        - addColumn:
+            tableName: outbox
+            columns:
+              - column:
+                  name: attempts
+                  type: INT
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+        - createIndex:
+            tableName: outbox
+            indexName: idx_outbox_status_locked_until
+            columns:
+              - column:
+                  name: status
+              - column:
+                  name: locked_until
+      rollback:
+        - dropIndex:
+            tableName: outbox
+            indexName: idx_outbox_status_locked_until
+        - dropColumn:
+            tableName: outbox
+            columnName: attempts
+        - dropColumn:
+            tableName: outbox
+            columnName: locked_until
+        - dropColumn:
+            tableName: outbox
+            columnName: locked_by
+        - dropUniqueConstraint:
+            tableName: outbox
+            constraintName: uk_outbox_event_id
+        - dropColumn:
+            tableName: outbox
+            columnName: event_id
