@@ -40,7 +40,7 @@ public interface OutboxRepository extends JpaRepository<OutboxEvent, Long> {
     @Modifying
     @Query("""
         UPDATE OutboxEvent e
-        SET e.status = com.practicum.transfer.model.OutboxStatus.PUBLISHED,
+        SET e.status = com.practicum.accounts.model.OutboxStatus.PUBLISHED,
             e.processedAt = :now,
             e.lockedBy = null,
             e.lockedUntil = null
