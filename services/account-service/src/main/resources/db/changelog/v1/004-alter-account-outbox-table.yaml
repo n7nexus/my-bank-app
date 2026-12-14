@@ -10,8 +10,17 @@ databaseChangeLog:
               - column:
                   name: event_id
                   type: UUID
-                  constraints:
-                    nullable: false
+        - update:
+            tableName: outbox
+            columns:
+              - column:
+                  name: event_id
+                  valueComputed: gen_random_uuid()
+            where: event_id IS NULL
+        - addNotNullConstraint:
+            tableName: outbox
+            columnName: event_id
+            columnDataType: UUID
         - addUniqueConstraint:
             tableName: outbox
             columnNames: event_id
