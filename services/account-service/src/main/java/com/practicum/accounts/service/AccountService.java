@@ -15,6 +15,7 @@ import tools.jackson.databind.json.JsonMapper;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -37,6 +38,7 @@ public class AccountService {
         repository.save(account);
 
         outboxRepository.save(OutboxEvent.builder()
+                .eventId(UUID.randomUUID())
                 .accountId(accountId)
                 .time(LocalDateTime.now())
                 .action("ACCOUNT_UPDATE")
