@@ -12,5 +12,6 @@ databaseChangeLog:
               - column:
                   name: amount
                   type: DECIMAL(19, 2)
+                  defaultValue: 0 # Допустимо ли такое в реальных проектах или нужно проводить аудит и восстанавливать реальные значения?
                   constraints:
                     nullable: false
