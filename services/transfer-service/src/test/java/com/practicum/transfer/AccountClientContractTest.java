@@ -3,6 +3,7 @@ package com.practicum.transfer;
 import com.practicum.transfer.client.AccountClient;
 import com.practicum.transfer.dto.TransferRequest;
 import com.practicum.transfer.service.OutboxPublisher;
+import com.practicum.transfer.service.OutboxTxService;
 import com.practicum.transfer.service.TransferService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,6 +42,9 @@ public class AccountClientContractTest {
 
     @MockitoBean
     private OutboxPublisher outboxPublisher;
+
+    @MockitoBean
+    private OutboxTxService outboxTxService;
 
     @Test
     void shoudTransferSuccessfully() {

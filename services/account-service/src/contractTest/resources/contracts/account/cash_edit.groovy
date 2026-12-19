@@ -97,7 +97,7 @@ import org.springframework.cloud.contract.spec.Contract
                 }
                 body(
                         fullName: 'Денис',
-                        amount: 400
+                        amount: 200
                 )
             }
         },

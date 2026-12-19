@@ -1,9 +1,6 @@
 package com.practicum.accounts.handler;
 
-import com.practicum.accounts.exception.BadOperationException;
-import com.practicum.accounts.exception.ForbiddenException;
-import com.practicum.accounts.exception.NoSuchAccountException;
-import com.practicum.accounts.exception.NotEnoughMoneyException;
+import com.practicum.accounts.exception.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -30,5 +27,15 @@ public class AccountsExceptionHandler {
     @ExceptionHandler( ForbiddenException.class )
     public ResponseEntity<String> handleForbiddenException(ForbiddenException e) {
         return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Запрещенная операция");
+    }
+
+    @ExceptionHandler( ConflictException.class )
+    public ResponseEntity<String> handleForbiddenException(ConflictException e) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body("Операция уже обрабатывается");
+    }
+
+    @ExceptionHandler( UnexpectedBehaviorException.class )
+    public ResponseEntity<String> handleForbiddenException(UnexpectedBehaviorException e) {
+        return ResponseEntity.internalServerError().body("Ошибка сервера");
     }
 }

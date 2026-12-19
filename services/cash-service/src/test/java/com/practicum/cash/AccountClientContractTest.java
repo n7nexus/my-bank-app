@@ -5,6 +5,7 @@ import com.practicum.cash.dto.CashRequest;
 import com.practicum.cash.model.CashAction;
 import com.practicum.cash.service.CashService;
 import com.practicum.cash.service.OutboxPublisher;
+import com.practicum.cash.service.OutboxTxService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.ImportAutoConfiguration;
@@ -43,6 +44,9 @@ public class AccountClientContractTest {
     @MockitoBean
     private OutboxPublisher outboxPublisher;
 
+    @MockitoBean
+    private OutboxTxService outboxTxService;
+
     @Test
     void shoudPutCashSuccessfully() {
         var result = accountsClient.cashEdit(new CashRequest("1", "tu1", BigDecimal.valueOf(200), CashAction.PUT));
@@ -63,7 +67,7 @@ public class AccountClientContractTest {
         var result = accountsClient.cashEdit(new CashRequest("3","tu1", BigDecimal.valueOf(200), CashAction.GET));
 
         assertEquals("Денис", result.fullName());
-        assertEquals(BigDecimal.valueOf(400), result.amount());
+        assertEquals(BigDecimal.valueOf(200), result.amount());
     }
 
     @Test

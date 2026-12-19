@@ -3,6 +3,8 @@ package com.practicum.accounts.model;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.math.BigDecimal;
+
 @Getter
 @Setter
 @NoArgsConstructor
@@ -15,8 +17,8 @@ public class Operation {
     private OperationId id;
     @Enumerated(EnumType.STRING)
     private OperationType type;
+    @Column(name = "amount", nullable = false, precision = 19, scale = 2)
+    private BigDecimal amount;
     @Column(name = "result_json")
     private String resultJson;
-    @Column(name = "request_hash")
-    private Integer requestHash;
 }

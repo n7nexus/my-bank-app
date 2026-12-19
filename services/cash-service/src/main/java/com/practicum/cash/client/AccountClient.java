@@ -3,6 +3,7 @@ package com.practicum.cash.client;
 import com.practicum.cash.dto.CashInfo;
 import com.practicum.cash.dto.CashRequest;
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
+import io.github.resilience4j.retry.annotation.Retry;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
@@ -17,6 +18,7 @@ public class AccountClient {
     public static final String ACCOUNT_MONEY_URI = "/money/";
     private final WebClient client;
 
+    @Retry(name = "accountClient")
     @CircuitBreaker(name = "accountClient", fallbackMethod = "cashEditFallback")
     public CashInfo cashEdit(CashRequest request) {
         return client.post()

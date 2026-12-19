@@ -3,6 +3,7 @@ package com.practicum.transfer.client;
 import com.practicum.transfer.dto.CashInfo;
 import com.practicum.transfer.dto.TransferRequest;
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
+import io.github.resilience4j.retry.annotation.Retry;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -16,6 +17,7 @@ public class AccountClient {
     public static final String ACCOUNT_MONEY_URI = "/money/";
     private final WebClient client;
 
+    @Retry(name = "accountClient")
     @CircuitBreaker(
             name = "accountClient",
             fallbackMethod = "transferFallback"

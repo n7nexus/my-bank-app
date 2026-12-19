@@ -8,3 +8,12 @@ datasource:
       ddl-auto: create-drop
   liquibase:
     enabled: false
+
+logging:
+  level:
+    org:
+      hibernate:
+        type:
+          descriptor:
+            sql:
+              BasicBinder=TRACE:

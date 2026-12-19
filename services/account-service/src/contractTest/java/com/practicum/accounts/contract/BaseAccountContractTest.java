@@ -2,13 +2,13 @@ package com.practicum.accounts.contract;
 
 
 import com.practicum.accounts.dto.account.AccountInfo;
+import com.practicum.accounts.dto.cash.CashAction;
 import com.practicum.accounts.dto.cash.CashInfo;
+import com.practicum.accounts.exception.ConflictException;
 import com.practicum.accounts.exception.NoSuchAccountException;
 import com.practicum.accounts.exception.NotEnoughMoneyException;
-import com.practicum.accounts.service.AccountService;
-import com.practicum.accounts.service.MoneyService;
-import com.practicum.accounts.service.OperationWriter;
-import com.practicum.accounts.service.OutboxPublisher;
+import com.practicum.accounts.exception.UnexpectedBehaviorException;
+import com.practicum.accounts.service.*;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,10 +24,7 @@ import tools.jackson.databind.json.JsonMapper;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
-import java.util.Optional;
 
-import static org.mockito.AdditionalMatchers.gt;
-import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 @SpringBootTest
@@ -51,35 +48,29 @@ public abstract class BaseAccountContractTest {
     @MockitoBean
     protected OperationWriter operationWriter;
 
+    @MockitoBean
+    protected OutboxTxService outboxTxService;
+
     @Autowired
     protected JsonMapper jsonMapper;
 
 
+
     @BeforeEach
-    void setup() throws NoSuchAccountException, NotEnoughMoneyException {
+    void setup() throws NoSuchAccountException, NotEnoughMoneyException, ConflictException, UnexpectedBehaviorException {
         RestAssuredMockMvc.mockMvc(mockMvc);
 
         var listOfActiveAccs = List.of("tu1", "tu2");
 
-        doReturn(Optional.empty()).when(operationWriter).getOperationResult(any(), any());
-
         when(accountService.getAccountInfo("tu1"))
                 .thenReturn(new AccountInfo("tu1", "Денис", LocalDate.of(1999, 11, 12), BigDecimal.valueOf(200)));
 
-        doNothing().when(moneyService).putMoney(any(String.class), any(BigDecimal.class));
-        doThrow(NoSuchAccountException.class).when(moneyService)
-                .transferMoney(argThat(req ->
+        doThrow(NoSuchAccountException.class).when(accountService)
+                .transfer(argThat(req ->
                             !listOfActiveAccs.contains(req.fromAccountId()) || !listOfActiveAccs.contains(req.toAccountId())
                         )
                 );
-        doNothing().when(moneyService).transferMoney(
-                argThat(req ->
-                        listOfActiveAccs.contains(req.fromAccountId())
-                                && listOfActiveAccs.contains(req.toAccountId())
-                                && BigDecimal.valueOf(400).compareTo(req.amount()) >= 0
-                )
-        );
-        doThrow(NotEnoughMoneyException.class).when(moneyService).transferMoney(
+        doThrow(NotEnoughMoneyException.class).when(accountService).transfer(
                 argThat(req ->
                         listOfActiveAccs.contains(req.fromAccountId())
                                 && listOfActiveAccs.contains(req.toAccountId())
@@ -87,18 +78,39 @@ public abstract class BaseAccountContractTest {
                 )
         );
 
-        doThrow(NoSuchAccountException.class).when(moneyService).getMoney(argThat(arg -> !listOfActiveAccs.contains(arg)), any(BigDecimal.class));
-        doThrow(NoSuchAccountException.class).when(moneyService).putMoney(argThat(arg -> !listOfActiveAccs.contains(arg)), any(BigDecimal.class));
+        doThrow(NoSuchAccountException.class)
+                .when(accountService)
+                .cash(argThat(arg -> !listOfActiveAccs.contains(arg)
+                        && CashAction.GET.equals(arg.action()))
+                );
+        doThrow(NoSuchAccountException.class)
+                .when(accountService)
+                .cash(argThat(arg -> !listOfActiveAccs.contains(arg)
+                        && CashAction.PUT.equals(arg.action()))
+                );
 
-        doThrow(NotEnoughMoneyException.class).when(moneyService).getMoney(argThat(listOfActiveAccs::contains), gt(BigDecimal.valueOf(400)));
+        doThrow(NotEnoughMoneyException.class)
+                .when(accountService)
+                .cash(argThat(arg -> listOfActiveAccs.contains(arg)
+                        && CashAction.GET.equals(arg.action())
+                        && arg.amount().compareTo(BigDecimal.valueOf(400))>0)
+                );
 
-        when(moneyService.getCashInfo("tu1"))
-                .thenReturn(new CashInfo("Денис", BigDecimal.valueOf(400)));
-
-        when(moneyService.getCashInfo("tu2"))
-                .thenReturn(new CashInfo("Алексей", BigDecimal.valueOf(400)));
-
-
+        doReturn(new CashInfo("Денис", BigDecimal.valueOf(200))).when(accountService)
+                .cash(argThat(arg -> arg.accountId().equals("tu1")
+                        && CashAction.GET.equals(arg.action())
+                        && BigDecimal.valueOf(200).compareTo(arg.amount()) == 0
+                ));
+        doReturn(new CashInfo("Денис", BigDecimal.valueOf(400))).when(accountService)
+                .cash(argThat(arg -> arg.accountId().equals("tu1")
+                        && CashAction.PUT.equals(arg.action())
+                        && BigDecimal.valueOf(200).compareTo(arg.amount()) == 0
+                ));
+        doReturn(new CashInfo("Денис", BigDecimal.valueOf(400))).when(accountService)
+                .transfer(argThat(arg -> arg.fromAccountId().equals("tu1")
+                        && arg.toAccountId().equals("tu2")
+                        && BigDecimal.valueOf(200).compareTo(arg.amount()) == 0
+                ));
     }
 }
 
