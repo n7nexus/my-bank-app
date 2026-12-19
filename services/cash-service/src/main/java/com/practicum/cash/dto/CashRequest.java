@@ -7,5 +7,5 @@ import jakarta.validation.constraints.NotNull;
 
 import java.math.BigDecimal;
 
-public record CashRequest(@NotNull @NotBlank String accountId, @NotNull @DecimalMin(value = "0") BigDecimal amount, CashAction action) {
+public record CashRequest(@NotNull String operationId, @NotNull @NotBlank String accountId, @NotNull @DecimalMin(value = "0") BigDecimal amount, CashAction action) {
 }

@@ -20,6 +20,7 @@ import org.springframework.cloud.contract.spec.Contract
                     )
                 }
                 body (
+                        operationId: '6',
                         fromAccountId: 'tu1',
                         toAccountId: 'tu2',
                         amount: 200
@@ -54,6 +55,7 @@ import org.springframework.cloud.contract.spec.Contract
                     )
                 }
                 body (
+                        operationId: '7',
                         fromAccountId: 'tu1',
                         toAccountId: 'tu2',
                         amount: 500
@@ -81,6 +83,7 @@ import org.springframework.cloud.contract.spec.Contract
                     )
                 }
                 body (
+                        operationId: '8',
                         fromAccountId: 'tu1',
                         toAccountId: 'tu3',
                         amount: 100

@@ -2,6 +2,7 @@ package com.practicum.transfer.controller;
 
 import com.practicum.transfer.dto.CashInfo;
 import com.practicum.transfer.dto.TransferRequest;
+import com.practicum.transfer.exception.ForbiddenException;
 import com.practicum.transfer.service.TransferService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -22,6 +23,6 @@ public class TransferController {
         if(request.fromAccountId().equals(authentication.getToken().getClaimAsString("preferred_username"))) {
             return transferService.transfer(request);
         }
-        throw new UnsupportedOperationException();
+        throw new ForbiddenException();
     }
 }

@@ -1,0 +1,33 @@
+databaseChangeLog:
+  - changeSet:
+      id: 3
+      author: Denis Sablukov
+      changes:
+        - createTable:
+            tableName: operation
+            columns:
+              - column:
+                  name: uuid
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: originator_id
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: type
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: result_json
+                  type: TEXT
+              - column:
+                  name: request_hash
+                  type: INTEGER
+        - addPrimaryKey:
+            tableName: operation
+            columnNames: uuid, originator_id
+            constraintName: pk_operation
