@@ -24,6 +24,7 @@ public class JwtTestConfig {
             return Jwt.withTokenValue(token)
                     .header("alg", "none")
                     .subject("contract-test")
+                    .claim("preferred_username", "tu1")
                     .claim("realm_access", Map.of(
                             "roles", List.of("USER","SERVICE","ACCOUNTS_WRITE")
                     ))

@@ -13,6 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.naming.ServiceUnavailableException;
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -32,6 +33,7 @@ public class CashService {
         }
 
         outboxRepository.save(OutboxEvent.builder()
+                .eventId(UUID.randomUUID())
                 .accountId(request.accountId())
                 .action("CASH_" + request.action().name())
                 .time(LocalDateTime.now())

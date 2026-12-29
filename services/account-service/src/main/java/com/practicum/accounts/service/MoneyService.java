@@ -35,7 +35,7 @@ public class MoneyService {
         var account = repository.getAccountByAccountId(login);
         if(account != null) {
             var current = account.getMoney();
-            if(current.compareTo(amount) > 0) {
+            if(current.compareTo(amount) >= 0) {
                 account.setMoney(current.subtract(amount));
                 repository.save(account);
             } else {

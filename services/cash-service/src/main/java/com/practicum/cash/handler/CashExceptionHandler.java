@@ -1,6 +1,7 @@
 package com.practicum.cash.handler;
 
-import org.springframework.http.HttpStatusCode;
+import com.practicum.cash.exception.ForbiddenException;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -15,8 +16,13 @@ public class CashExceptionHandler {
         return ResponseEntity.status(e.getStatusCode()).body(e.getResponseBodyAsString());
     }
 
-    @ExceptionHandler( WebClientResponseException.class )
+    @ExceptionHandler( ServiceUnavailableException.class )
     public ResponseEntity<String> handleServiceUnavailableException(ServiceUnavailableException e) {
-        return ResponseEntity.status(HttpStatusCode.valueOf(500)).body(e.getMessage());
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(e.getMessage());
+    }
+
+    @ExceptionHandler( ForbiddenException.class )
+    public ResponseEntity<String> handleForbiddenException(ForbiddenException e) {
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Запрещенная операция");
     }
 }

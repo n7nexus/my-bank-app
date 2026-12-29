@@ -1,0 +1,11 @@
+# charts/spring/templates/configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  # Имя будет уникальным за счет использования имени релиза и имени чарта (алиаса)
+  name: {{ .Release.Name }}-{{ .Chart.Name }}-config
+data:
+  # Данные берутся из .Values, которые мы передадим из родительского чарта
+    {{- range $key, $val := .Values.appConfig }}
+    {{ $key }}: {{ $val | quote }}
+    {{- end }}

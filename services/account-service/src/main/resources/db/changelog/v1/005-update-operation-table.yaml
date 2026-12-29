@@ -1,0 +1,17 @@
+databaseChangeLog:
+  - changeSet:
+      id: 5
+      author: Denis Sablukov
+      changes:
+        - dropColumn:
+            tableName: operation
+            columnName: request_hash
+        - addColumn:
+            tableName: operation
+            columns:
+              - column:
+                  name: amount
+                  type: DECIMAL(19, 2)
+                  defaultValue: 0 # Допустимо ли такое в реальных проектах или нужно проводить аудит и восстанавливать реальные значения?
+                  constraints:
+                    nullable: false
